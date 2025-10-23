@@ -1,0 +1,88 @@
+.pos-show-price {
+  display: block;
+  padding: 0 0.5rem 0.35rem 0.5rem;
+  /* Más compacto en escritorio y estable en móvil */
+  font-size: clamp(0.70rem, 0.27vw + 0.46rem, 0.84rem);
+  color: var(--o-danger, var(--bs-danger, #dc3545));
+  text-align: left;
+  white-space: nowrap; /* keep price in one line */
+  margin-top: 0.10rem;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  width: 100%;
+  clear: both;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pos-show-price span {
+  font-weight: 700;
+}
+
+.product-name {
+  padding: 0.25rem 0.5rem 0 0.5rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-clamp: 2;
+  /* Asegurar 2 líneas en móvil y escritorio, incluso si hay .text-truncate */
+  white-space: normal !important;
+  overflow-wrap: break-word;
+  word-break: normal;
+  line-height: 1.1;
+  min-height: calc(1.1em * 2);
+  font-weight: 700;
+  color: var(--o-gray-900, var(--bs-gray-800, #343a40));
+  font-size: clamp(0.84rem, 0.55vw + 0.54rem, 0.94rem);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  width: 100%;
+}
+
+/* Ensure name above and price below, no overlap */
+ .product .product-name,
+ .product .pos-show-price {
+   display: block;
+   position: static;
+   width: 100%;
+   float: none;
+ }
+
+/* Using default POS grid; removed forced 2-column override */
+
+/* Línea de precio debajo del nombre (hermana de product-name) */
+ .product .pos-show-price {
+   padding: 0 0.5rem 0.35rem 0.5rem;
+   margin-top: 0.05rem;
+   color: var(--o-danger, var(--bs-danger, #dc3545));
+   /* Aún más compacto en desktop */
+   font-size: clamp(0.68rem, 0.25vw + 0.46rem, 0.82rem);
+   line-height: 1.1;
+   display: block;
+ }
+
+/* Responsivo: ajustar tipografías en pantallas pequeñas */
+@media (max-width: 576px) {
+  .product-name {
+    font-size: 0.82rem;
+    max-height: calc(1.1em * 3);
+  }
+  .product .pos-show-price {
+    font-size: 0.78rem;
+  }
+}
+
+/* Responsivo: pantallas grandes */
+@media (min-width: 1400px) {
+  .product-name {
+    font-size: 0.92rem;
+  }
+  .product .pos-show-price {
+    font-size: 0.88rem;
+  }
+}
+
+/* Limpieza: ya no se sobreescriben contenedores internos del POS.
+   Usamos una segunda fila `.product-content` para apilar el precio
+   debajo del nombre sin afectar otros layouts. */

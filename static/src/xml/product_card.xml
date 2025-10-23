@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="point_of_sale.ProductCard" t-inherit="point_of_sale.ProductCard" t-inherit-mode="extension">
+      <!-- Colocar el precio en una FILA independiente usando el contenedor oficial
+           `.product-content`, siguiendo las buenas prácticas de Odoo. De este modo
+           el nombre ocupa su propia línea (hasta 2 líneas) y el precio va debajo. -->
+      <xpath expr="//div[hasclass('product-content')]" position="after">
+        <div class="product-content d-flex flex-row px-2 justify-content-between rounded-bottom rounded-3 flex-shrink-1">
+          <div class="pos-show-price" role="note">
+            <span class="fw-bold">
+               <t t-esc="env.utils.formatCurrency(props.product.lst_price)"/>
+             </span>
+          </div>
+        </div>
+      </xpath>
+    </t>
+</templates>
